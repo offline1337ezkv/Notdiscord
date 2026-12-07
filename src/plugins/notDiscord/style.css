@@ -1,0 +1,659 @@
+/* ==================================================================
+   NotDiscord — Nothing OS theme
+   Monochrome black / white / gray + Nothing Red accent.
+   Dot-matrix type (Doto + Handjet Cyrillic fallback).
+   ================================================================== */
+
+/* ---------- Fonts & shared variables ---------- */
+
+html {
+    --nd-red: #d71921;
+    --nd-red-light: #ff4e55;
+    --nd-red-dark: #b8141b;
+    --nd-dark-gray: #1b1b1d;
+    --nd-light-gray: #f4f4f4;
+    --nd-dot-font: "Doto", "Handjet", var(--font-primary);
+
+    --font-headline: var(--nd-dot-font);
+    --font-code: "Doto", "Handjet", monospace;
+}
+
+/* ---------- Brand ramp: Discord blurple → Nothing Red ---------- */
+
+html,
+html.theme-dark,
+html.theme-light,
+body,
+[data-popout-root],
+.visual-refresh {
+    --blue-new-1-hsl: 357.5 100% 94.902%;
+    --blue-new-2-hsl: 357.5 100% 93.922%;
+    --blue-new-3-hsl: 357.5 100% 93.137%;
+    --blue-new-4-hsl: 357.5 100% 92.157%;
+    --blue-new-5-hsl: 357.5 100% 91.373%;
+    --blue-new-6-hsl: 357.5 100% 90.392%;
+    --blue-new-7-hsl: 357.5 100% 89.608%;
+    --blue-new-8-hsl: 357.5 100% 88.627%;
+    --blue-new-9-hsl: 357.5 100% 87.843%;
+    --blue-new-10-hsl: 357.5 100% 87.059%;
+    --blue-new-11-hsl: 357.5 100% 86.078%;
+    --blue-new-12-hsl: 357.5 100% 85.294%;
+    --blue-new-13-hsl: 357.5 100% 84.51%;
+    --blue-new-14-hsl: 357.5 100% 83.529%;
+    --blue-new-15-hsl: 357.5 97.753% 82.549%;
+    --blue-new-16-hsl: 357.5 95.745% 81.569%;
+    --blue-new-17-hsl: 357.5 95.918% 80.784%;
+    --blue-new-18-hsl: 357.5 94.175% 79.804%;
+    --blue-new-19-hsl: 357.5 94.393% 79.02%;
+    --blue-new-20-hsl: 357.5 92.92% 77.843%;
+    --blue-new-21-hsl: 357.5 91.525% 76.863%;
+    --blue-new-22-hsl: 357.5 91.803% 76.078%;
+    --blue-new-23-hsl: 357.5 90.551% 75.098%;
+    --blue-new-24-hsl: 357.5 89.394% 74.118%;
+    --blue-new-25-hsl: 357.5 89.706% 73.333%;
+    --blue-new-26-hsl: 357.5 88.652% 72.353%;
+    --blue-new-27-hsl: 357.5 87.671% 71.373%;
+    --blue-new-28-hsl: 357.5 86.755% 70.392%;
+    --blue-new-29-hsl: 357.5 87.097% 69.608%;
+    --blue-new-30-hsl: 357.5 86.25% 68.627%;
+    --blue-new-31-hsl: 357.5 85.455% 67.647%;
+    --blue-new-32-hsl: 357.5 84.706% 66.667%;
+    --blue-new-33-hsl: 357.5 84% 65.686%;
+    --blue-new-34-hsl: 357.5 84.358% 64.902%;
+    --blue-new-35-hsl: 357.5 83.696% 63.922%;
+    --blue-new-36-hsl: 357.5 83.069% 62.941%;
+    --blue-new-37-hsl: 357.5 82.564% 61.765%;
+    --blue-new-38-hsl: 357.5 82% 60.784%;
+    --blue-new-39-hsl: 357.5 81.463% 59.804%;
+    --blue-new-40-hsl: 357.5 81.905% 58.824%;
+    --blue-new-41-hsl: 357.5 81.395% 57.843%;
+    --blue-new-42-hsl: 357.5 80.995% 56.667%;
+    --blue-new-43-hsl: 357.5 80.617% 55.49%;
+    --blue-new-44-hsl: 357.5 80.258% 54.314%;
+    --blue-new-45-hsl: 357.5 80% 52.941%;
+    --blue-new-46-hsl: 357.5 80.488% 51.765%;
+    --blue-new-47-hsl: 357.5 80.315% 50.196%;
+    --blue-new-48-hsl: 357.5 85.425% 48.431%;
+    --blue-new-49-hsl: 357.5 95.708% 45.686%;
+    --blue-new-50-hsl: 357.5 100% 44.51%;
+    --blue-new-51-hsl: 357.5 100% 43.529%;
+    --blue-new-52-hsl: 357.5 100% 42.549%;
+    --blue-new-53-hsl: 357.5 100% 41.569%;
+    --blue-new-54-hsl: 357.5 99.038% 40.784%;
+    --blue-new-55-hsl: 357.5 98.039% 40%;
+    --blue-new-56-hsl: 357.5 98% 39.216%;
+    --blue-new-57-hsl: 357.5 96.939% 38.431%;
+    --blue-new-58-hsl: 357.5 96.859% 37.451%;
+    --blue-new-59-hsl: 357.5 96.791% 36.667%;
+    --blue-new-60-hsl: 357.5 97.79% 35.49%;
+    --blue-new-61-hsl: 357.5 97.74% 34.706%;
+    --blue-new-62-hsl: 357.5 98.837% 33.725%;
+    --blue-new-63-hsl: 357.5 98.802% 32.745%;
+    --blue-new-64-hsl: 357.5 100% 31.765%;
+    --blue-new-65-hsl: 357.5 100% 30.98%;
+    --blue-new-66-hsl: 357.5 100% 30.196%;
+    --blue-new-67-hsl: 357.5 100% 29.412%;
+    --blue-new-68-hsl: 357.5 100% 28.627%;
+    --blue-new-69-hsl: 357.5 100% 27.843%;
+    --blue-new-70-hsl: 357.5 100% 27.059%;
+    --blue-new-71-hsl: 357.5 100% 26.275%;
+    --blue-new-72-hsl: 357.5 100% 25.49%;
+    --blue-new-73-hsl: 357.5 100% 24.706%;
+    --blue-new-74-hsl: 357.5 100% 23.922%;
+    --blue-new-75-hsl: 357.5 100% 23.137%;
+    --blue-new-76-hsl: 357.5 100% 22.549%;
+    --blue-new-77-hsl: 357.5 100% 21.765%;
+    --blue-new-78-hsl: 357.5 100% 20.98%;
+    --blue-new-79-hsl: 357.5 100% 20.392%;
+    --blue-new-80-hsl: 357.5 100% 19.608%;
+    --blue-new-81-hsl: 357.5 100% 18.824%;
+    --blue-new-82-hsl: 357.5 100% 18.235%;
+    --blue-new-83-hsl: 357.5 100% 17.451%;
+    --blue-new-84-hsl: 357.5 100% 16.863%;
+    --blue-new-85-hsl: 357.5 100% 16.078%;
+    --blue-new-86-hsl: 357.5 100% 15.49%;
+    --blue-new-87-hsl: 357.5 100% 14.706%;
+    --blue-new-88-hsl: 357.5 100% 14.118%;
+    --blue-new-89-hsl: 357.5 100% 13.529%;
+    --blue-new-90-hsl: 357.5 100% 12.745%;
+    --blue-new-91-hsl: 357.5 100% 12.157%;
+    --blue-new-92-hsl: 357.5 100% 11.569%;
+    --blue-new-93-hsl: 357.5 100% 10.784%;
+    --blue-new-94-hsl: 357.5 100% 10%;
+    --blue-new-95-hsl: 357.5 100% 9.216%;
+    --blue-new-96-hsl: 357.5 100% 8.235%;
+    --blue-new-97-hsl: 357.5 100% 7.059%;
+    --blue-new-98-hsl: 357.5 100% 5.686%;
+    --blue-new-99-hsl: 357.5 100% 3.922%;
+    --blue-new-100-hsl: 357.5 100% 1.373%;
+    --blurple-1-hsl: 357.5 100% 95.098%;
+    --blurple-2-hsl: 357.5 100% 94.51%;
+    --blurple-3-hsl: 357.5 100% 93.725%;
+    --blurple-4-hsl: 357.5 100% 92.941%;
+    --blurple-5-hsl: 357.5 100% 92.353%;
+    --blurple-6-hsl: 357.5 100% 91.569%;
+    --blurple-7-hsl: 357.5 100% 90.98%;
+    --blurple-8-hsl: 357.5 100% 90.196%;
+    --blurple-9-hsl: 357.5 100% 89.608%;
+    --blurple-10-hsl: 357.5 100% 89.02%;
+    --blurple-11-hsl: 357.5 100% 88.235%;
+    --blurple-12-hsl: 357.5 100% 87.647%;
+    --blurple-13-hsl: 357.5 100% 86.863%;
+    --blurple-14-hsl: 357.5 100% 86.275%;
+    --blurple-15-hsl: 357.5 100% 85.686%;
+    --blurple-16-hsl: 357.5 100% 85.098%;
+    --blurple-17-hsl: 357.5 100% 84.51%;
+    --blurple-18-hsl: 357.5 100% 83.725%;
+    --blurple-19-hsl: 357.5 100% 83.137%;
+    --blurple-20-hsl: 357.5 100% 82.549%;
+    --blurple-21-hsl: 357.5 100% 81.961%;
+    --blurple-22-hsl: 357.5 100% 81.373%;
+    --blurple-23-hsl: 357.5 100% 80.784%;
+    --blurple-24-hsl: 357.5 100% 80.196%;
+    --blurple-25-hsl: 357.5 100% 79.608%;
+    --blurple-26-hsl: 357.5 100% 79.02%;
+    --blurple-27-hsl: 357.5 98.198% 78.235%;
+    --blurple-28-hsl: 357.5 98.23% 77.843%;
+    --blurple-29-hsl: 357.5 96.581% 77.059%;
+    --blurple-30-hsl: 357.5 96.667% 76.471%;
+    --blurple-31-hsl: 357.5 95.161% 75.686%;
+    --blurple-32-hsl: 357.5 93.75% 74.902%;
+    --blurple-33-hsl: 357.5 93.846% 74.51%;
+    --blurple-34-hsl: 357.5 92.537% 73.725%;
+    --blurple-35-hsl: 357.5 92.647% 73.333%;
+    --blurple-36-hsl: 357.5 91.429% 72.549%;
+    --blurple-37-hsl: 357.5 91.608% 71.961%;
+    --blurple-38-hsl: 357.5 90.411% 71.373%;
+    --blurple-39-hsl: 357.5 90.604% 70.784%;
+    --blurple-40-hsl: 357.5 89.474% 70.196%;
+    --blurple-41-hsl: 357.5 88.462% 69.412%;
+    --blurple-42-hsl: 357.5 88.608% 69.02%;
+    --blurple-43-hsl: 357.5 87.578% 68.431%;
+    --blurple-44-hsl: 357.5 87.805% 67.843%;
+    --blurple-45-hsl: 357.5 86.826% 67.255%;
+    --blurple-46-hsl: 357.5 86.982% 66.863%;
+    --blurple-47-hsl: 357.5 86.047% 66.275%;
+    --blurple-48-hsl: 357.5 86.207% 65.882%;
+    --blurple-49-hsl: 357.5 85.393% 65.098%;
+    --blurple-50-hsl: 357.5 85.556% 64.706%;
+    --blurple-51-hsl: 357.5 79.787% 63.137%;
+    --blurple-52-hsl: 357.5 74.49% 61.569%;
+    --blurple-53-hsl: 357.5 69.608% 60%;
+    --blurple-54-hsl: 357.5 65.877% 58.627%;
+    --blurple-55-hsl: 357.5 61.644% 57.059%;
+    --blurple-56-hsl: 357.5 58.407% 55.686%;
+    --blurple-57-hsl: 357.5 55.365% 54.314%;
+    --blurple-58-hsl: 357.5 51.867% 52.745%;
+    --blurple-59-hsl: 357.5 49.194% 51.373%;
+    --blurple-60-hsl: 357.5 46.667% 50%;
+    --blurple-61-hsl: 357.5 46.774% 48.627%;
+    --blurple-62-hsl: 357.5 46.888% 47.255%;
+    --blurple-63-hsl: 357.5 47.234% 46.078%;
+    --blurple-64-hsl: 357.5 47.368% 44.706%;
+    --blurple-65-hsl: 357.5 47.511% 43.333%;
+    --blurple-66-hsl: 357.5 47.907% 42.157%;
+    --blurple-67-hsl: 357.5 48.077% 40.784%;
+    --blurple-68-hsl: 357.5 48.515% 39.608%;
+    --blurple-69-hsl: 357.5 48.718% 38.235%;
+    --blurple-70-hsl: 357.5 49.206% 37.059%;
+    --blurple-71-hsl: 357.5 49.451% 35.686%;
+    --blurple-72-hsl: 357.5 50% 34.51%;
+    --blurple-73-hsl: 357.5 49.708% 33.529%;
+    --blurple-74-hsl: 357.5 50.303% 32.353%;
+    --blurple-75-hsl: 357.5 50.943% 31.176%;
+    --blurple-76-hsl: 357.5 51.316% 29.804%;
+    --blurple-77-hsl: 357.5 52.055% 28.627%;
+    --blurple-78-hsl: 357.5 52.857% 27.451%;
+    --blurple-79-hsl: 357.5 53.731% 26.275%;
+    --blurple-80-hsl: 357.5 53.488% 25.294%;
+    --blurple-81-hsl: 357.5 54.472% 24.118%;
+    --blurple-82-hsl: 357.5 55.556% 22.941%;
+    --blurple-83-hsl: 357.5 56.757% 21.765%;
+    --blurple-84-hsl: 357.5 57.009% 20.98%;
+    --blurple-85-hsl: 357.5 58.416% 19.804%;
+    --blurple-86-hsl: 357.5 58.333% 18.824%;
+    --blurple-87-hsl: 357.5 60% 17.647%;
+    --blurple-88-hsl: 357.5 62.353% 16.667%;
+    --blurple-89-hsl: 357.5 62.5% 15.686%;
+    --blurple-90-hsl: 357.5 64.865% 14.51%;
+    --blurple-91-hsl: 357.5 65.714% 13.725%;
+    --blurple-92-hsl: 357.5 68.75% 12.549%;
+    --blurple-93-hsl: 357.5 69.492% 11.569%;
+    --blurple-94-hsl: 357.5 70.37% 10.588%;
+    --blurple-95-hsl: 357.5 74.468% 9.216%;
+    --blurple-96-hsl: 357.5 75.61% 8.039%;
+    --blurple-97-hsl: 357.5 76.471% 6.667%;
+    --blurple-98-hsl: 357.5 76% 4.902%;
+    --blurple-99-hsl: 357.5 84.615% 2.549%;
+    --blurple-100-hsl: 357.5 0% 0%;
+    --blue-100-hsl: 357.5 100% 94.902%;
+    --blue-130-hsl: 357.5 100% 94.902%;
+    --blue-160-hsl: 357.5 100% 94.902%;
+    --blue-200-hsl: 357.5 100% 91.373%;
+    --blue-230-hsl: 357.5 100% 86.078%;
+    --blue-260-hsl: 357.5 95.745% 81.569%;
+    --blue-300-hsl: 357.5 89.394% 74.118%;
+    --blue-330-hsl: 357.5 86.25% 68.627%;
+    --blue-345-hsl: 357.5 83.069% 62.941%;
+    --blue-360-hsl: 357.5 81.905% 58.824%;
+    --blue-400-hsl: 357.5 80.488% 51.765%;
+    --blue-430-hsl: 357.5 100% 42.549%;
+    --blue-460-hsl: 357.5 96.939% 38.431%;
+    --blue-500-hsl: 357.5 98.837% 33.725%;
+    --blue-530-hsl: 357.5 100% 29.412%;
+    --blue-560-hsl: 357.5 100% 26.275%;
+    --blue-600-hsl: 357.5 100% 23.137%;
+    --blue-630-hsl: 357.5 100% 20.98%;
+    --blue-660-hsl: 357.5 100% 18.824%;
+    --blue-700-hsl: 357.5 100% 16.863%;
+    --blue-730-hsl: 357.5 100% 14.706%;
+    --blue-760-hsl: 357.5 100% 12.745%;
+    --blue-800-hsl: 357.5 100% 11.569%;
+    --blue-830-hsl: 357.5 100% 10%;
+    --blue-860-hsl: 357.5 100% 9.216%;
+    --blue-900-hsl: 357.5 100% 8.235%;
+    --primary-100-hsl: 0 0% 98.431%;
+    --primary-130-hsl: 0 0% 95.49%;
+    --primary-160-hsl: 0 0% 92.549%;
+    --primary-200-hsl: 0 0% 89.804%;
+    --primary-230-hsl: 0 0% 86.863%;
+    --primary-260-hsl: 0 0% 83.922%;
+    --primary-300-hsl: 0 0% 79.804%;
+    --primary-330-hsl: 0 0% 74.118%;
+    --primary-345-hsl: 0 0% 68.431%;
+    --primary-360-hsl: 0 0% 61.569%;
+    --primary-400-hsl: 0 0% 53.529%;
+    --primary-430-hsl: 0 0% 44.314%;
+    --primary-460-hsl: 0 0% 38.235%;
+    --primary-500-hsl: 0 0% 33.137%;
+    --primary-530-hsl: 0 0% 27.255%;
+    --primary-560-hsl: 0 0% 23.922%;
+    --primary-600-hsl: 0 0% 20.98%;
+    --primary-630-hsl: 0 0% 18.431%;
+    --primary-645-hsl: 0 0% 17.255%;
+    --primary-660-hsl: 0 0% 15.098%;
+    --primary-700-hsl: 0 0% 12.549%;
+    --primary-730-hsl: 0 0% 10.98%;
+    --primary-760-hsl: 0 0% 9.216%;
+    --primary-800-hsl: 0 0% 7.451%;
+    --primary-830-hsl: 0 0% 5.098%;
+    --primary-860-hsl: 0 0% 2.157%;
+    --primary-900-hsl: 0 0% 0.98%;
+
+    /* --- brand (--brand-*) --- */
+    --brand-100: hsl(357.5 100% 95%);
+    --brand-100-hsl: 357.5 100% 95%;
+    --brand-130: hsl(357.5 100% 95%);
+    --brand-130-hsl: 357.5 100% 95%;
+    --brand-160: hsl(357.5 100% 95%);
+    --brand-160-hsl: 357.5 100% 95%;
+    --brand-200: hsl(357.5 100% 92%);
+    --brand-200-hsl: 357.5 100% 92%;
+    --brand-230: hsl(357.5 100% 90%);
+    --brand-230-hsl: 357.5 100% 90%;
+    --brand-260: hsl(357.5 100% 88%);
+    --brand-260-hsl: 357.5 100% 88%;
+    --brand-300: hsl(357.5 100% 84%);
+    --brand-300-hsl: 357.5 100% 84%;
+    --brand-330: hsl(357.5 100% 80%);
+    --brand-330-hsl: 357.5 100% 80%;
+    --brand-345: hsl(357.5 100% 77%);
+    --brand-345-hsl: 357.5 100% 77%;
+    --brand-360: hsl(357.5 95% 73%);
+    --brand-360-hsl: 357.5 95% 73%;
+    --brand-400: hsl(357.5 90% 66%);
+    --brand-400-hsl: 357.5 90% 66%;
+    --brand-430: hsl(357.5 88% 62%);
+    --brand-430-hsl: 357.5 88% 62%;
+    --brand-460: hsl(357.5 85% 55%);
+    --brand-460-hsl: 357.5 85% 55%;
+    --brand-500: hsl(357.5 79.2% 47.1%);
+    --brand-500-hsl: 357.5 79.2% 47.1%;
+    --brand-530: hsl(357.5 79% 43%);
+    --brand-530-hsl: 357.5 79% 43%;
+    --brand-560: hsl(357.5 79% 39%);
+    --brand-560-hsl: 357.5 79% 39%;
+    --brand-600: hsl(357.5 79% 35%);
+    --brand-600-hsl: 357.5 79% 35%;
+    --brand-630: hsl(357.5 79% 32%);
+    --brand-630-hsl: 357.5 79% 32%;
+    --brand-660: hsl(357.5 79% 29%);
+    --brand-660-hsl: 357.5 79% 29%;
+    --brand-700: hsl(357.5 79% 26%);
+    --brand-700-hsl: 357.5 79% 26%;
+    --brand-730: hsl(357.5 79% 24%);
+    --brand-730-hsl: 357.5 79% 24%;
+    --brand-760: hsl(357.5 79% 22%);
+    --brand-760-hsl: 357.5 79% 22%;
+    --brand-800: hsl(357.5 79% 19%);
+    --brand-800-hsl: 357.5 79% 19%;
+    --brand-830: hsl(357.5 79% 15%);
+    --brand-830-hsl: 357.5 79% 15%;
+    --brand-860: hsl(357.5 79% 10%);
+    --brand-860-hsl: 357.5 79% 10%;
+    --brand-900: hsl(357.5 79% 4%);
+    --brand-900-hsl: 357.5 79% 4%;
+    --brand-05a: hsla(357.5 79.2% 47.1% / 0.05);
+    --brand-10a: hsla(357.5 79.2% 47.1% / 0.1);
+    --brand-15a: hsla(357.5 79.2% 47.1% / 0.15);
+    --brand-20a: hsla(357.5 79.2% 47.1% / 0.2);
+    --brand-25a: hsla(357.5 79.2% 47.1% / 0.25);
+    --brand-30a: hsla(357.5 79.2% 47.1% / 0.3);
+    --brand-35a: hsla(357.5 79.2% 47.1% / 0.35);
+    --brand-40a: hsla(357.5 79.2% 47.1% / 0.4);
+    --brand-45a: hsla(357.5 79.2% 47.1% / 0.45);
+    --brand-50a: hsla(357.5 79.2% 47.1% / 0.5);
+    --brand-55a: hsla(357.5 79.2% 47.1% / 0.55);
+    --brand-60a: hsla(357.5 79.2% 47.1% / 0.6);
+    --brand-65a: hsla(357.5 79.2% 47.1% / 0.65);
+    --brand-70a: hsla(357.5 79.2% 47.1% / 0.7);
+    --brand-75a: hsla(357.5 79.2% 47.1% / 0.75);
+    --brand-80a: hsla(357.5 79.2% 47.1% / 0.8);
+    --brand-85a: hsla(357.5 79.2% 47.1% / 0.85);
+    --brand-90a: hsla(357.5 79.2% 47.1% / 0.9);
+    --brand-95a: hsla(357.5 79.2% 47.1% / 0.95);
+}
+
+/* ---------- Dark theme ---------- */
+
+.theme-dark {
+    /* surfaces */
+    --app-frame-background: #000000;
+    --app-frame-border: hsl(0 0% 100% / 0.1);
+    --background-base-lowest: #000000;
+    --background-base-lower: #0b0b0b;
+    --background-base-low: #121212;
+    --background-surface-high: var(--nd-dark-gray);
+    --background-surface-higher: #222224;
+    --background-surface-highest: #2a2a2c;
+    --background-secondary-alt: var(--nd-dark-gray);
+    --background-accent: #222224;
+    --background-scrim: hsl(0 0% 0% / 0.7);
+    --background-mod-subtle: hsl(0 0% 100% / 0.05);
+    --background-mod-muted: hsl(0 0% 100% / 0.04);
+    --background-mod-normal: hsl(0 0% 100% / 0.09);
+    --background-mod-strong: hsl(0 0% 100% / 0.16);
+    --chat-background-default: #000000;
+    --home-background: #000000;
+    --channel-background-default: #000000;
+    --channeltextarea-background: var(--nd-dark-gray);
+    --modal-background: var(--nd-dark-gray);
+    --modal-footer-background: var(--nd-dark-gray);
+    --panel-bg: #0b0b0b;
+    --card-background-default: var(--nd-dark-gray);
+    --card-secondary-bg: hsl(0 0% 100% / 0.06);
+    --card-border-default: hsl(0 0% 100% / 0.1);
+    --bg-surface-raised: var(--nd-dark-gray);
+    --input-background-default: hsl(0 0% 100% / 0.06);
+    --input-border-default: hsl(0 0% 100% / 0.15);
+    --input-border-hover: hsl(0 0% 100% / 0.25);
+    --input-border-active: var(--nd-red);
+    --input-border-active-hover: var(--nd-red);
+    --chat-border: hsl(0 0% 100% / 0.1);
+    --border-normal: hsl(0 0% 100% / 0.18);
+    --border-subtle: hsl(0 0% 100% / 0.1);
+    --border-muted: hsl(0 0% 100% / 0.05);
+    --border-strong: hsl(0 0% 100% / 0.3);
+    --border-focus: var(--nd-red);
+
+    /* text */
+    --text-default: var(--nd-light-gray);
+    --text-strong: #ffffff;
+    --text-muted: #9a9a9a;
+    --text-subtle: #8a8a8a;
+    --text-link: var(--nd-red-light);
+    --text-brand: var(--nd-red-light);
+    --text-invert: #000000;
+    --text-link-low-saturation: var(--nd-red-light);
+    --channels-default: #b8b8b8;
+    --channel-icon: #b8b8b8;
+    --channel-text-area-placeholder: #8a8a8a;
+    --chat-text-muted: #8a8a8a;
+    --input-text-default: var(--nd-light-gray);
+    --input-placeholder-text-default: #8a8a8a;
+    --interactive-text-default: #cfcfcf;
+    --interactive-text-hover: #ffffff;
+    --interactive-text-active: #ffffff;
+    --interactive-muted: #6e6e6e;
+    --textbox-markdown-syntax: #b8b8b8;
+
+    /* icons */
+    --icon-default: var(--nd-light-gray);
+    --icon-muted: #9a9a9a;
+    --icon-subtle: #b8b8b8;
+    --icon-strong: #ffffff;
+    --icon-brand: var(--nd-red-light);
+    --icon-link: var(--nd-red-light);
+    --icon-invert: #000000;
+    --interactive-icon-default: #b8b8b8;
+    --interactive-icon-hover: #ffffff;
+    --interactive-icon-active: #ffffff;
+
+    /* interactive backgrounds */
+    --interactive-background-default: hsl(0 0% 100% / 0.04);
+    --interactive-background-hover: hsl(0 0% 100% / 0.08);
+    --interactive-background-active: hsl(0 0% 100% / 0.12);
+    --interactive-background-selected: hsl(0 0% 100% / 0.14);
+    --interactive-accent-background-default: hsl(357.5 79.2% 47.1% / 0.14);
+    --interactive-accent-background-hover: hsl(357.5 79.2% 47.1% / 0.22);
+    --interactive-accent-background-active: hsl(357.5 79.2% 47.1% / 0.3);
+    --interactive-accent-background-selected: hsl(357.5 79.2% 47.1% / 0.18);
+
+    /* accents */
+    --background-brand: var(--nd-red);
+    --control-brand-foreground: var(--nd-red-light);
+    --control-brand-foreground-new: var(--nd-red-light);
+    --logo-primary: #ffffff;
+    --checkbox-background-selected-default: var(--nd-red);
+    --checkbox-border-selected-default: var(--nd-red);
+    --switch-background-selected-default: var(--nd-red);
+    --switch-border-selected-default: var(--nd-red);
+    --button-outline-brand-background-hover: hsl(357.5 79.2% 47.1% / 0.14);
+    --button-outline-brand-border-active: var(--nd-red);
+    --brand-gradient-blurple: var(--nd-red);
+    --brand-gradient-blurple-light: var(--nd-red-light);
+    --brand-gradient-blurple-dark: var(--nd-red-dark);
+
+    /* mentions / reactions / highlights */
+    --mention-background: hsl(357.5 79.2% 47.1% / 0.15);
+    --mention-foreground: var(--nd-red-light);
+    --reaction-background-default: hsl(0 0% 100% / 0.06);
+    --reaction-text-default: #b8b8b8;
+    --reaction-background-reacted-default: hsl(357.5 79.2% 47.1% / 0.2);
+    --reaction-text-reacted-default: var(--nd-red-light);
+    --keyword-highlight-background: hsl(0 0% 100% / 0.1);
+    --spoiler-hidden-background: #333333;
+    --spoiler-revealed-background: hsl(0 0% 100% / 0.1);
+
+    /* embeds */
+    --embed-background: var(--nd-dark-gray);
+    --embed-background-alternate: var(--nd-dark-gray);
+
+    /* scrollbars */
+    --scrollbar-auto-thumb: #333333;
+    --scrollbar-auto-track: transparent;
+
+    /* elevation */
+    --elevation-low: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --elevation-medium: 0 4px 8px hsl(0 0% 0% / 0.4);
+    --elevation-high: 0 8px 16px hsl(0 0% 0% / 0.5);
+}
+
+/* ---------- Light theme ---------- */
+
+.theme-light {
+    /* surfaces */
+    --app-frame-background: #ededed;
+    --app-frame-border: hsl(0 0% 0% / 0.12);
+    --background-base-lowest: var(--nd-light-gray);
+    --background-base-lower: var(--nd-light-gray);
+    --background-base-low: #ffffff;
+    --background-surface-high: #ffffff;
+    --background-surface-higher: #ffffff;
+    --background-surface-highest: #ffffff;
+    --background-secondary-alt: var(--nd-light-gray);
+    --background-accent: #e4e4e4;
+    --background-scrim: hsl(0 0% 0% / 0.5);
+    --background-mod-subtle: hsl(0 0% 0% / 0.05);
+    --background-mod-muted: hsl(0 0% 0% / 0.04);
+    --background-mod-normal: hsl(0 0% 0% / 0.09);
+    --background-mod-strong: hsl(0 0% 0% / 0.16);
+    --chat-background-default: #ffffff;
+    --home-background: var(--nd-light-gray);
+    --channel-background-default: var(--nd-light-gray);
+    --channeltextarea-background: var(--nd-light-gray);
+    --modal-background: #ffffff;
+    --modal-footer-background: #ffffff;
+    --panel-bg: var(--nd-light-gray);
+    --card-background-default: #ffffff;
+    --card-secondary-bg: hsl(0 0% 0% / 0.05);
+    --card-border-default: hsl(0 0% 0% / 0.12);
+    --bg-surface-raised: #ffffff;
+    --input-background-default: hsl(0 0% 0% / 0.05);
+    --input-border-default: hsl(0 0% 0% / 0.2);
+    --input-border-hover: hsl(0 0% 0% / 0.3);
+    --input-border-active: var(--nd-red);
+    --input-border-active-hover: var(--nd-red);
+    --chat-border: hsl(0 0% 0% / 0.12);
+    --border-normal: hsl(0 0% 0% / 0.18);
+    --border-subtle: hsl(0 0% 0% / 0.1);
+    --border-muted: hsl(0 0% 0% / 0.05);
+    --border-strong: hsl(0 0% 0% / 0.3);
+    --border-focus: var(--nd-red);
+
+    /* text */
+    --text-default: var(--nd-dark-gray);
+    --text-strong: #000000;
+    --text-muted: #6e6e6e;
+    --text-subtle: #5a5a5a;
+    --text-link: var(--nd-red);
+    --text-brand: var(--nd-red);
+    --text-invert: #ffffff;
+    --text-link-low-saturation: var(--nd-red);
+    --channels-default: #4a4a4a;
+    --channel-icon: #4a4a4a;
+    --channel-text-area-placeholder: #6e6e6e;
+    --chat-text-muted: #6e6e6e;
+    --input-text-default: var(--nd-dark-gray);
+    --input-placeholder-text-default: #6e6e6e;
+    --interactive-text-default: #3a3a3a;
+    --interactive-text-hover: #000000;
+    --interactive-text-active: #000000;
+    --interactive-muted: #9a9a9a;
+    --textbox-markdown-syntax: #4a4a4a;
+
+    /* icons */
+    --icon-default: var(--nd-dark-gray);
+    --icon-muted: #6e6e6e;
+    --icon-subtle: #4a4a4a;
+    --icon-strong: #000000;
+    --icon-brand: var(--nd-red);
+    --icon-link: var(--nd-red);
+    --icon-invert: #ffffff;
+    --interactive-icon-default: #4a4a4a;
+    --interactive-icon-hover: #000000;
+    --interactive-icon-active: #000000;
+
+    /* interactive backgrounds */
+    --interactive-background-default: hsl(0 0% 0% / 0.04);
+    --interactive-background-hover: hsl(0 0% 0% / 0.08);
+    --interactive-background-active: hsl(0 0% 0% / 0.12);
+    --interactive-background-selected: hsl(0 0% 0% / 0.14);
+    --interactive-accent-background-default: hsl(357.5 79.2% 47.1% / 0.12);
+    --interactive-accent-background-hover: hsl(357.5 79.2% 47.1% / 0.2);
+    --interactive-accent-background-active: hsl(357.5 79.2% 47.1% / 0.28);
+    --interactive-accent-background-selected: hsl(357.5 79.2% 47.1% / 0.16);
+
+    /* accents */
+    --background-brand: var(--nd-red);
+    --control-brand-foreground: var(--nd-red);
+    --control-brand-foreground-new: var(--nd-red);
+    --logo-primary: var(--nd-red);
+    --checkbox-background-selected-default: var(--nd-red);
+    --checkbox-border-selected-default: var(--nd-red);
+    --switch-background-selected-default: var(--nd-red);
+    --switch-border-selected-default: var(--nd-red);
+    --button-outline-brand-background-hover: hsl(357.5 79.2% 47.1% / 0.12);
+    --button-outline-brand-border-active: var(--nd-red);
+    --brand-gradient-blurple: var(--nd-red);
+    --brand-gradient-blurple-light: var(--nd-red-light);
+    --brand-gradient-blurple-dark: var(--nd-red-dark);
+
+    /* mentions / reactions / highlights */
+    --mention-background: hsl(357.5 79.2% 47.1% / 0.14);
+    --mention-foreground: var(--nd-red);
+    --reaction-background-default: hsl(0 0% 0% / 0.06);
+    --reaction-text-default: #4a4a4a;
+    --reaction-background-reacted-default: hsl(357.5 79.2% 47.1% / 0.18);
+    --reaction-text-reacted-default: var(--nd-red);
+    --keyword-highlight-background: hsl(0 0% 0% / 0.08);
+    --spoiler-hidden-background: #cfcfcf;
+    --spoiler-revealed-background: hsl(0 0% 0% / 0.08);
+
+    /* embeds */
+    --embed-background: #ffffff;
+    --embed-background-alternate: var(--nd-light-gray);
+
+    /* scrollbars */
+    --scrollbar-auto-thumb: #cfcfcf;
+    --scrollbar-auto-track: transparent;
+
+    /* elevation */
+    --elevation-low: 0 1px 2px hsl(0 0% 0% / 0.12);
+    --elevation-medium: 0 4px 8px hsl(0 0% 0% / 0.12);
+    --elevation-high: 0 8px 16px hsl(0 0% 0% / 0.15);
+}
+
+/* ---------- Dot-matrix typography ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[class*="heading-"],
+[class*="heading_"],
+[class*="Heading-"] {
+    font-family: var(--nd-dot-font);
+}
+
+/* ---------- Settings sidebar (items + section titles) ---------- */
+
+[class*="standardSidebarView"] [class*="side"] {
+    font-family: var(--nd-dot-font);
+    font-weight: 700;
+}
+
+[class*="standardSidebarView"] [class*="side"] * {
+    font-family: var(--nd-dot-font) !important;
+    font-weight: 700 !important;
+}
+
+/* ---------- User profile popout ---------- */
+
+[class*="userPopout"],
+[class*="userPopout"] * {
+    font-family: var(--nd-dot-font);
+}
+
+/* ---------- System messages (timeout / "Без голоса" etc) ---------- */
+
+[class*="systemMessage"],
+[class*="systemMessage"] *,
+[class*="communicationDisabled"],
+[class*="communicationDisabled"] * {
+    font-family: var(--nd-dot-font);
+}
+
+/* ---------- DM list ---------- */
+
+[class*="privateChannels"] {
+    font-family: var(--nd-dot-font);
+    font-weight: 700;
+}
+
+[class*="privateChannels"] * {
+    font-family: var(--nd-dot-font) !important;
+    font-weight: 700 !important;
+}
