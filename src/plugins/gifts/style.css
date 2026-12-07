@@ -1,0 +1,54 @@
+.vc-gifts-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    padding: 12px 16px;
+    max-width: 340px;
+    overflow: hidden;
+    background: var(--background-secondary);
+    border: 1px solid var(--nd-red, #d71921);
+    border-radius: 4px;
+    color: var(--text-normal);
+}
+
+/* dot in the corner, Nothing style */
+.vc-gifts-wrap {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--nd-red, #d71921);
+}
+
+.vc-gifts-emoji {
+    font-size: 44px;
+    line-height: 1;
+}
+
+.vc-gifts-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vc-gifts-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--nd-red-light, #ff4e55);
+}
+
+.vc-gifts-name {
+    font-family: var(--nd-dot-font);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.vc-gifts-price {
+    font-size: 13px;
+    color: var(--text-muted);
+}
