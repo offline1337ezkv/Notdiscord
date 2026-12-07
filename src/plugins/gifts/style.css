@@ -1,11 +1,15 @@
+/* centered card: emoji and text sit on the same level */
+
 .vc-gifts-card {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-top: 6px;
-    padding: 12px 16px;
-    max-width: 340px;
+    justify-content: center;
+    gap: 16px;
+    width: fit-content;
+    max-width: 420px;
+    margin: 8px auto 0;
+    padding: 14px 20px;
     overflow: hidden;
     background: var(--background-secondary);
     border: 1px solid var(--nd-red, #d71921);
@@ -14,7 +18,8 @@
 }
 
 /* dot in the corner, Nothing style */
-.vc-gifts-wrap {
+.vc-gifts-card::after {
+    content: "";
     position: absolute;
     top: 8px;
     right: 8px;
@@ -31,7 +36,9 @@
 .vc-gifts-info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
 }
 
 .vc-gifts-label {
@@ -44,11 +51,18 @@
 .vc-gifts-name {
     font-family: var(--nd-dot-font);
     font-weight: 700;
-    font-size: 20px;
+    font-size: 22px;
     line-height: 1.1;
 }
 
 .vc-gifts-price {
     font-size: 13px;
     color: var(--text-muted);
+}
+
+/* gift picker modal preview */
+
+.vc-gifts-preview-emoji {
+    font-size: 32px;
+    line-height: 1;
 }

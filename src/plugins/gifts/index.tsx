@@ -7,11 +7,12 @@
 import "./style.css";
 
 import { ChatBarButton, ChatBarButtonFactory } from "@api/ChatButtons";
+import { Flex } from "@components/Flex";
 import { Devs } from "@utils/constants";
 import { sendMessage } from "@utils/discord";
 import definePlugin, { IconComponent } from "@utils/types";
-import { Channel } from "@vencord/discord-types";
-import { ContextMenuApi, FluxDispatcher, Menu } from "@webpack/common";
+import { Channel, Message, RenderModalProps } from "@vencord/discord-types";
+import { ContextMenuApi, FluxDispatcher, Menu, Modal, openModal, TextInput, useState } from "@webpack/common";
 
 interface Gift {
     id: string;
@@ -37,10 +38,53 @@ function parseGift(content: string | null | undefined): Gift | null {
     return GIFTS.find(g => lower.includes(g.keyword)) ?? null;
 }
 
-function giveGift(channel: Channel, gift: Gift) {
+function giveGift(channel: Channel, gift: Gift, text: string) {
+    const content = `${PREFIX} ${gift.keyword} за ${gift.price} коинов`;
+
     sendMessage(channel.id, {
-        content: `${PREFIX} ${gift.keyword} (${gift.price} коинов)`
+        content: text ? `${content}\n${text}` : content
     });
+}
+
+function GiftModal({ channel, gift, modalProps }: {
+    channel: Channel;
+    gift: Gift;
+    modalProps: RenderModalProps;
+}) {
+    const [text, setText] = useState("");
+
+    return (
+        <Modal
+            {...modalProps}
+            title={`Подарок: ${gift.name}`}
+            subtitle={`${gift.price} коинов`}
+            actions={[
+                {
+                    text: "Отмена",
+                    variant: "secondary",
+                    onClick: modalProps.onClose
+                },
+                {
+                    text: "Отправить",
+                    variant: "primary",
+                    onClick: () => {
+                        giveGift(channel, gift, text.trim());
+                        modalProps.onClose();
+                    }
+                }
+            ]}
+        >
+            <Flex alignItems="center" gap={12}>
+                <span className="vc-gifts-preview-emoji">{gift.emoji}</span>
+                <TextInput
+                    value={text}
+                    onChange={setText}
+                    placeholder="Текст сообщения (необязательно)"
+                    autoFocus
+                />
+            </Flex>
+        </Modal>
+    );
 }
 
 function GiftMenu({ channel }: { channel: Channel; }) {
@@ -56,7 +100,11 @@ function GiftMenu({ channel }: { channel: Channel; }) {
                         key={gift.id}
                         id={"vc-gift-" + gift.id}
                         label={`${gift.emoji}  ${gift.name} — ${gift.price} коинов`}
-                        action={() => giveGift(channel, gift)}
+                        action={() =>
+                            openModal(modalProps => (
+                                <GiftModal channel={channel} gift={gift} modalProps={modalProps} />
+                            ))
+                        }
                     />
                 ))}
             </Menu.MenuGroup>
@@ -99,16 +147,18 @@ const GiftButton: ChatBarButtonFactory = ({ channel, isAnyChat }) => {
     );
 };
 
-function GiftCard({ gift }: { gift: Gift; }) {
+function GiftCard({ message, gift }: { message: Message; gift: Gift; }) {
+    const author = message?.author;
+    const nick = author?.globalName || author?.username || "";
+
     return (
         <div className="vc-gifts-card">
             <div className="vc-gifts-emoji">{gift.emoji}</div>
             <div className="vc-gifts-info">
-                <span className="vc-gifts-label">Подарок</span>
-                <span className="vc-gifts-name">{gift.name}</span>
-                <span className="vc-gifts-price">{gift.price} коинов</span>
+                <span className="vc-gifts-label">вам отправил подарок</span>
+                <span className="vc-gifts-name">{nick}</span>
+                <span className="vc-gifts-price">{gift.name} за {gift.price} коинов</span>
             </div>
-            <span className="vc-gifts-wrap" aria-hidden="true" />
         </div>
     );
 }
@@ -129,6 +179,6 @@ export default definePlugin({
         const gift = parseGift(props.message?.content);
         if (!gift) return null;
 
-        return <GiftCard gift={gift} />;
+        return <GiftCard message={props.message} gift={gift} />;
     }
 });
