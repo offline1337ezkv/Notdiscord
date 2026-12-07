@@ -14,6 +14,12 @@ import definePlugin, { IconComponent } from "@utils/types";
 import { Channel, Message, RenderModalProps } from "@vencord/discord-types";
 import { ContextMenuApi, FluxDispatcher, Menu, Modal, openModal, TextInput, useState } from "@webpack/common";
 
+import pepeBlack from "./img/pepe-black.png";
+import pepeGold from "./img/pepe-gold.png";
+import pepeGray from "./img/pepe-gray.png";
+import pepeGreen from "./img/pepe-green.png";
+import pepePurple from "./img/pepe-purple.png";
+
 interface Gift {
     id: string;
     /** word used inside the message content, used to recognise the gift again */
@@ -21,12 +27,18 @@ interface Gift {
     name: string;
     emoji: string;
     price: number;
+    image?: string;
 }
 
 export const GIFTS: Gift[] = [
     { id: "heart", keyword: "сердечко", name: "Сердечко", emoji: "❤️", price: 15 },
     { id: "bear", keyword: "мишка", name: "Мишка", emoji: "🧸", price: 15 },
     { id: "roses", keyword: "букет роз", name: "Букет роз", emoji: "🌹", price: 25 },
+    { id: "pepe-gray", keyword: "pepe серый", name: "Pepe серый", emoji: "⚪", price: 30, image: pepeGray },
+    { id: "pepe-green", keyword: "pepe зеленый", name: "Pepe зеленый", emoji: "🟢", price: 30, image: pepeGreen },
+    { id: "pepe-black", keyword: "pepe черный", name: "Pepe черный", emoji: "⚫", price: 40, image: pepeBlack },
+    { id: "pepe-purple", keyword: "pepe фиолетовый", name: "Pepe фиолетовый", emoji: "🟣", price: 40, image: pepePurple },
+    { id: "pepe-gold", keyword: "pepe золотой", name: "Pepe золотой", emoji: "🟡", price: 75, image: pepeGold },
 ];
 
 const PREFIX = "🎁";
@@ -75,7 +87,7 @@ function GiftModal({ channel, gift, modalProps }: {
             ]}
         >
             <Flex alignItems="center" gap={12}>
-                <span className="vc-gifts-preview-emoji">{gift.emoji}</span>
+                <GiftPreview gift={gift} size="modal" />
                 <TextInput
                     value={text}
                     onChange={setText}
@@ -88,6 +100,19 @@ function GiftModal({ channel, gift, modalProps }: {
 }
 
 function GiftMenu({ channel }: { channel: Channel; }) {
+    const renderGift = (gift: Gift) => (
+        <Menu.MenuItem
+            key={gift.id}
+            id={"vc-gift-" + gift.id}
+            label={`${gift.emoji}  ${gift.name} — ${gift.price} коинов`}
+            action={() =>
+                openModal(modalProps => (
+                    <GiftModal channel={channel} gift={gift} modalProps={modalProps} />
+                ))
+            }
+        />
+    );
+
     return (
         <Menu.Menu
             navId="vc-gift-picker"
@@ -95,18 +120,13 @@ function GiftMenu({ channel }: { channel: Channel; }) {
             aria-label="Gift Picker"
         >
             <Menu.MenuGroup label="Подарки">
-                {GIFTS.map(gift => (
-                    <Menu.MenuItem
-                        key={gift.id}
-                        id={"vc-gift-" + gift.id}
-                        label={`${gift.emoji}  ${gift.name} — ${gift.price} коинов`}
-                        action={() =>
-                            openModal(modalProps => (
-                                <GiftModal channel={channel} gift={gift} modalProps={modalProps} />
-                            ))
-                        }
-                    />
-                ))}
+                {GIFTS.slice(0, 3).map(renderGift)}
+            </Menu.MenuGroup>
+
+            <Menu.MenuSeparator />
+
+            <Menu.MenuGroup label="Plush Pepe">
+                {GIFTS.slice(3).map(renderGift)}
             </Menu.MenuGroup>
         </Menu.Menu>
     );
@@ -147,13 +167,20 @@ const GiftButton: ChatBarButtonFactory = ({ channel, isAnyChat }) => {
     );
 };
 
+function GiftPreview({ gift, size }: { gift: Gift; size: "card" | "modal"; }) {
+    if (gift.image)
+        return <img className={size === "card" ? "vc-gifts-img" : "vc-gifts-preview-img"} src={gift.image} alt={gift.name} />;
+
+    return <div className={size === "card" ? "vc-gifts-emoji" : "vc-gifts-preview-emoji"}>{gift.emoji}</div>;
+}
+
 function GiftCard({ message, gift }: { message: Message; gift: Gift; }) {
     const author = message?.author;
     const nick = author?.globalName || author?.username || "";
 
     return (
         <div className="vc-gifts-card">
-            <div className="vc-gifts-emoji">{gift.emoji}</div>
+            <GiftPreview gift={gift} size="card" />
             <div className="vc-gifts-info">
                 <span className="vc-gifts-label">вам отправил подарок</span>
                 <span className="vc-gifts-name">{nick}</span>

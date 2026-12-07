@@ -44,6 +44,11 @@ declare module "file://*" {
 
 declare module "*.css";
 
+declare module "*.png" {
+    const src: string;
+    export default src;
+}
+
 declare module "*.css?managed" {
     const name: string;
     export default name;

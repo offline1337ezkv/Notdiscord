@@ -33,6 +33,13 @@
     line-height: 1;
 }
 
+.vc-gifts-img {
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
 .vc-gifts-info {
     display: flex;
     flex-direction: column;
@@ -65,4 +72,11 @@
 .vc-gifts-preview-emoji {
     font-size: 32px;
     line-height: 1;
+}
+
+.vc-gifts-preview-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    flex-shrink: 0;
 }

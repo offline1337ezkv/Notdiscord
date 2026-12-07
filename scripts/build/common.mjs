@@ -365,6 +365,7 @@ export const banImportPlugin = (filter, message) => ({
 export const commonOpts = {
     logLevel: "info",
     bundle: true,
+    loader: { ".png": "dataurl" },
     minify: !watch && !IS_REPORTER,
     sourcemap: watch ? "inline" : "external",
     legalComments: "linked",
