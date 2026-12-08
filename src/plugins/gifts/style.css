@@ -1,43 +1,32 @@
-/* centered card: emoji and text sit on the same level */
+/* Telegram style gift card: gradient background, image on top, text below */
 
 .vc-gifts-card {
-    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
-    width: fit-content;
-    max-width: 420px;
+    gap: 12px;
+    width: 260px;
     margin: 8px auto 0;
-    padding: 14px 20px;
+    padding: 20px 24px 18px;
     overflow: hidden;
-    background: var(--background-secondary);
-    border: 1px solid var(--nd-red, #d71921);
-    border-radius: 4px;
-    color: var(--text-normal);
-}
-
-/* dot in the corner, Nothing style */
-.vc-gifts-card::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
-    background: var(--nd-red, #d71921);
+    border: none;
+    border-radius: 16px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .vc-gifts-emoji {
-    font-size: 44px;
+    font-size: 72px;
     line-height: 1;
 }
 
 .vc-gifts-img {
-    width: 84px;
-    height: 84px;
-    border-radius: 20px;
+    width: 150px;
+    height: 150px;
+    border-radius: 34px;
     flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 .vc-gifts-info {
@@ -46,13 +35,14 @@
     align-items: center;
     gap: 3px;
     text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .vc-gifts-label {
     font-size: 10px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--nd-red-light, #ff4e55);
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .vc-gifts-name {
@@ -60,11 +50,12 @@
     font-weight: 700;
     font-size: 22px;
     line-height: 1.1;
+    color: #fff;
 }
 
 .vc-gifts-price {
     font-size: 13px;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 /* gift picker modal preview */

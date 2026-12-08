@@ -28,17 +28,19 @@ interface Gift {
     emoji: string;
     price: number;
     image?: string;
+    /** card gradient colors [center, edge] like Telegram gift backdrops */
+    colors: [string, string];
 }
 
 export const GIFTS: Gift[] = [
-    { id: "heart", keyword: "сердечко", name: "Сердечко", emoji: "❤️", price: 15 },
-    { id: "bear", keyword: "мишка", name: "Мишка", emoji: "🧸", price: 15 },
-    { id: "roses", keyword: "букет роз", name: "Букет роз", emoji: "🌹", price: 25 },
-    { id: "pepe-gray", keyword: "pepe серый", name: "Pepe серый", emoji: "⚪", price: 30, image: pepeGray },
-    { id: "pepe-green", keyword: "pepe зеленый", name: "Pepe зеленый", emoji: "🟢", price: 30, image: pepeGreen },
-    { id: "pepe-black", keyword: "pepe черный", name: "Pepe черный", emoji: "⚫", price: 40, image: pepeBlack },
-    { id: "pepe-purple", keyword: "pepe фиолетовый", name: "Pepe фиолетовый", emoji: "🟣", price: 40, image: pepePurple },
-    { id: "pepe-gold", keyword: "pepe золотой", name: "Pepe золотой", emoji: "🟡", price: 75, image: pepeGold },
+    { id: "heart", keyword: "сердечко", name: "Сердечко", emoji: "❤️", price: 15, colors: ["#ff7a8a", "#d71921"] },
+    { id: "bear", keyword: "мишка", name: "Мишка", emoji: "🧸", price: 15, colors: ["#d2a679", "#8a5a3b"] },
+    { id: "roses", keyword: "букет роз", name: "Букет роз", emoji: "🌹", price: 25, colors: ["#e34b5c", "#8e1f33"] },
+    { id: "pepe-gray", keyword: "pepe серый", name: "Pepe серый", emoji: "⚪", price: 30, image: pepeGray, colors: ["#8c8c85", "#6c6c66"] },
+    { id: "pepe-green", keyword: "pepe зеленый", name: "Pepe зеленый", emoji: "🟢", price: 30, image: pepeGreen, colors: ["#78c585", "#42a171"] },
+    { id: "pepe-black", keyword: "pepe черный", name: "Pepe черный", emoji: "⚫", price: 40, image: pepeBlack, colors: ["#363738", "#0e0f0f"] },
+    { id: "pepe-purple", keyword: "pepe фиолетовый", name: "Pepe фиолетовый", emoji: "🟣", price: 40, image: pepePurple, colors: ["#ae6cae", "#844784"] },
+    { id: "pepe-gold", keyword: "pepe золотой", name: "Pepe золотой", emoji: "🟡", price: 75, image: pepeGold, colors: ["#ccab41", "#987b32"] },
 ];
 
 const PREFIX = "🎁";
@@ -247,9 +249,13 @@ function GiftPreview({ gift, size }: { gift: Gift; size: "card" | "modal"; }) {
 function GiftCard({ message, gift }: { message: Message; gift: Gift; }) {
     const author = message?.author;
     const nick = author?.globalName || author?.username || "";
+    const [from, to] = gift.colors;
 
     return (
-        <div className="vc-gifts-card">
+        <div
+            className="vc-gifts-card"
+            style={{ background: `linear-gradient(160deg, ${from}, ${to})` }}
+        >
             <GiftPreview gift={gift} size="card" />
             <div className="vc-gifts-info">
                 <span className="vc-gifts-label">вам отправил подарок</span>
