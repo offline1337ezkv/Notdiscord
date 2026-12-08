@@ -58,6 +58,75 @@ function giveGift(channel: Channel, gift: Gift, text: string) {
     });
 }
 
+/** Fullscreen gift opening animation, like in Telegram */
+function playGiftAnimation(gift: Gift) {
+    if (document.querySelector(".vc-gifts-open")) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "vc-gifts-open";
+
+    const card = document.createElement("div");
+    card.className = "vc-gifts-open-card";
+
+    const media = document.createElement("div");
+    media.className = "vc-gifts-open-media";
+
+    const box = document.createElement("div");
+    box.className = "vc-gifts-open-box";
+    box.textContent = "🎁";
+    media.appendChild(box);
+
+    if (gift.image) {
+        const img = document.createElement("img");
+        img.className = "vc-gifts-open-img";
+        img.src = gift.image;
+        img.alt = gift.name;
+        media.appendChild(img);
+    } else {
+        const emoji = document.createElement("span");
+        emoji.className = "vc-gifts-open-emoji";
+        emoji.textContent = gift.emoji;
+        media.appendChild(emoji);
+    }
+
+    const info = document.createElement("div");
+    info.className = "vc-gifts-open-info";
+    const label = document.createElement("span");
+    label.className = "vc-gifts-open-label";
+    label.textContent = "Подарок";
+    const name = document.createElement("span");
+    name.className = "vc-gifts-open-name";
+    name.textContent = gift.name;
+    const price = document.createElement("span");
+    price.className = "vc-gifts-open-price";
+    price.textContent = `${gift.price} коинов`;
+    info.append(label, name, price);
+
+    card.append(media, info);
+
+    const burst = document.createElement("div");
+    burst.className = "vc-gifts-open-burst";
+    for (let i = 0; i < 18; i++) {
+        const particle = document.createElement("i");
+        particle.style.setProperty("--a", `${i * 20}deg`);
+        particle.style.animationDelay = `${(i % 3) * 0.04}s`;
+        burst.appendChild(particle);
+    }
+
+    overlay.append(card, burst);
+    document.body.appendChild(overlay);
+
+    const close = () => {
+        overlay.classList.remove("vc-gifts-open-shown");
+        setTimeout(() => overlay.remove(), 400);
+        overlay.removeEventListener("click", close);
+    };
+
+    requestAnimationFrame(() => overlay.classList.add("vc-gifts-open-shown"));
+    overlay.addEventListener("click", close);
+    setTimeout(close, 3200);
+}
+
 function GiftModal({ channel, gift, modalProps }: {
     channel: Channel;
     gift: Gift;
@@ -82,6 +151,7 @@ function GiftModal({ channel, gift, modalProps }: {
                     onClick: () => {
                         giveGift(channel, gift, text.trim());
                         modalProps.onClose();
+                        playGiftAnimation(gift);
                     }
                 }
             ]}

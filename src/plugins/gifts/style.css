@@ -80,3 +80,239 @@
     border-radius: 12px;
     flex-shrink: 0;
 }
+
+/* fullscreen gift opening animation (Telegram style) */
+
+.vc-gifts-open {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(215, 25, 33, 0.22), transparent 55%),
+        linear-gradient(160deg, rgba(8, 2, 3, 0.97), rgba(28, 4, 7, 0.94));
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.vc-gifts-open-shown {
+    opacity: 1;
+}
+
+.vc-gifts-open-card {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 42px 56px;
+    background: rgba(12, 6, 8, 0.85);
+    border: 1px solid rgba(215, 25, 33, 0.65);
+    border-radius: 8px;
+    box-shadow: 0 0 90px rgba(215, 25, 33, 0.35);
+    opacity: 0;
+    transform: scale(0.6) translateY(40px);
+}
+
+.vc-gifts-open-shown .vc-gifts-open-card {
+    animation:
+        vcGiftCardIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35) 0.15s forwards,
+        vcGiftCardPulse 0.45s ease 1.05s;
+}
+
+.vc-gifts-open-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 190px;
+}
+
+.vc-gifts-open-box {
+    position: absolute;
+    font-size: 110px;
+    line-height: 1;
+    opacity: 0;
+    filter: drop-shadow(0 0 30px rgba(215, 25, 33, 0.6));
+}
+
+.vc-gifts-open-shown .vc-gifts-open-box {
+    animation:
+        vcGiftBoxIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.35s forwards,
+        vcGiftBoxOut 0.35s ease-in 1.15s forwards;
+}
+
+.vc-gifts-open-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 44px;
+    opacity: 0;
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.25));
+}
+
+.vc-gifts-open-emoji {
+    font-size: 120px;
+    line-height: 1;
+    opacity: 0;
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+}
+
+.vc-gifts-open-shown .vc-gifts-open-img,
+.vc-gifts-open-shown .vc-gifts-open-emoji {
+    animation: vcGiftItemIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.45) 1.25s forwards;
+}
+
+.vc-gifts-open-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.vc-gifts-open-info > span {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.vc-gifts-open-shown .vc-gifts-open-info > span {
+    animation: vcGiftFadeUp 0.5s ease forwards;
+}
+
+.vc-gifts-open-shown .vc-gifts-open-label {
+    animation-delay: 1.55s;
+}
+.vc-gifts-open-shown .vc-gifts-open-name {
+    animation-delay: 1.65s;
+}
+.vc-gifts-open-shown .vc-gifts-open-price {
+    animation-delay: 1.75s;
+}
+
+.vc-gifts-open-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--nd-red-light, #ff4e55);
+}
+
+.vc-gifts-open-name {
+    font-family: var(--nd-dot-font);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.vc-gifts-open-price {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* particle burst behind the card */
+
+.vc-gifts-open-burst {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: 0;
+    height: 0;
+}
+
+.vc-gifts-open-burst i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--nd-red, #d71921);
+    opacity: 0;
+}
+
+.vc-gifts-open-burst i:nth-child(3n) {
+    background: #f5c518;
+}
+.vc-gifts-open-burst i:nth-child(3n + 1) {
+    background: #fff;
+}
+
+.vc-gifts-open-shown .vc-gifts-open-burst i {
+    animation: vcGiftBurst 0.75s ease-out 1.2s forwards;
+}
+
+@keyframes vcGiftCardIn {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes vcGiftCardPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 90px rgba(215, 25, 33, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 140px rgba(215, 25, 33, 0.75);
+    }
+}
+
+@keyframes vcGiftBoxIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-25deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15) rotate(6deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes vcGiftBoxOut {
+    to {
+        opacity: 0;
+        transform: scale(0.3) rotate(20deg);
+    }
+}
+
+@keyframes vcGiftItemIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-12deg);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.12) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes vcGiftFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vcGiftBurst {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--a)) translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(var(--a)) translateX(340px) scale(0.4);
+    }
+}
